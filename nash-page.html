@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nash's Holiday Experiences</title> <!-- Changed to Nash's name -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> <!-- Replaced with a readable font -->
+    <style>
+        body {
+            background-color: #ffe6e6; /* Light red background to match */
+            font-family: 'Roboto', sans-serif; /* Changed to a readable font */
+            margin: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* To contain floating decorations */
+        }
+        /* Christmas and New Year decorations */
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 20px;
+            animation: fall 10s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { top: -10px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        .christmas-tree {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 50px;
+            color: #228B22;
+        }
+        .firework {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            font-size: 30px;
+            color: #FFD700;
+            animation: burst 2s ease-in-out infinite;
+        }
+        @keyframes burst {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+        h1 {
+            color: #d32f2f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        p {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .back-button {
+            background: linear-gradient(45deg, #ff0000, #00ff00); /* Matching button style */
+            border: 2px solid #ffd700;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-family: 'Roboto', sans-serif; /* Updated font */
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .back-button:hover {
+            background: linear-gradient(45deg, #ff4500, #32cd32);
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        // Function to create random snowflakes
+        function createSnowflakes() {
+            for (let i = 0; i < 20; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                document.body.appendChild(snowflake);
+            }
+        }
+        window.onload = createSnowflakes;
+    </script>
+</head>
+<body>
+    
+    <h1>Nash's Holiday Experiences</h1> <!-- Changed to Nash's name -->
+    
+    <p>This was part of holiday some day on January —Around 5am going for a short trip to Clark we got an accident while my mom is 1month pregnant, 9 cars where seriously damaged and Thankfully everyone was fine. But the cars got a serious accident many kids starts to cry after the incident. That’s my holiday that day for a short trip.— 
+
+My Christmas holiday was great I can say, we have a complete bonding with family’s and friends a lot of stuffs and foods. 
+I also received a gift from it but sometimes it feels empty I don’t feel the same spark of me when  was a kid,  maybe time does fly in just a year. Did so many stuffs for the family we also  have a games for the kids to enjoy with. The kids loved it and enjoyed the day I can see myself in that role the one I once used to be happy of but, now no more just focus on the daily life like Christmas and New year was just a normal day well it’s great because everyone was happy but from that day before Christmas my best surprise from my family was having a new baby boy/girl— it’s quite awesome and happy for it because I’m going to be a Great old brother again.  
+
+My New year was bombing all the houses of my friends, making them shout or tremble in fear that’s not on purpose but part of our New years we also had a throttle ramming for the boys making 160km speeed but it’s fine cause everyone was fine. We got those cakes and stuffs again that’s all.</p> <!-- Updated paragraph -->
+    
+    <a href="index.html" class="back-button">Go Back to Main Page</a>
+</body>
+</html>

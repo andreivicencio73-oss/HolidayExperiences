@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uno's Holiday Experience</title> <!-- Changed to the person's name -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> <!-- Replaced with a readable font -->
+    <style>
+        body {
+            background-color: #ffe6e6; /* Light red background to match */
+            font-family: 'Roboto', sans-serif; /* Changed to a readable font */
+            margin: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* To contain floating decorations */
+        }
+        /* Christmas and New Year decorations */
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 20px;
+            animation: fall 10s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { top: -10px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        .christmas-tree {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 50px;
+            color: #228B22;
+        }
+        .firework {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            font-size: 30px;
+            color: #FFD700;
+            animation: burst 2s ease-in-out infinite;
+        }
+        @keyframes burst {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+        h1 {
+            color: #d32f2f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        p {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .hidden-content {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+            font-style: italic;
+        }
+        .hidden-content img {
+            max-width: 30%; /* Further reduced size to make it smaller and keep the back button visible */
+            height: auto;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .show-button, .back-button {
+            background: linear-gradient(45deg, #ff0000, #00ff00); /* Matching button style */
+            border: 2px solid #ffd700;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-family: 'Roboto', sans-serif; /* Updated font */
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .show-button:hover, .back-button:hover {
+            background: linear-gradient(45deg, #ff4500, #32cd32);
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        function toggleContent() {
+            var content = document.getElementById('hidden-content');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+            } else {
+                content.style.display = 'none';
+            }
+        }
+        // Function to create random snowflakes (removed emoji)
+        function createSnowflakes() {
+            for (let i = 0; i < 20; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = '*'; // Replaced emoji with a simple asterisk for decoration
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                document.body.appendChild(snowflake);
+            }
+        }
+        window.onload = createSnowflakes;
+    </script>
+</head>
+<body>
+    
+    <h1>Uno's Holiday Experience</h1> <!-- Changed to the person's name -->
+    
+    <p>On New Year's, my family and I got together, ate, and celebrated. After eating, we chatted and joked around. Then we lit fireworks, and we were happy. When New Year's was approaching, we were even happier because none of my family members were sick and they are all healthy.</p>
+    
+    <button class="show-button" onclick="toggleContent()">Show Picture</button> <!-- Updated button text -->
+    
+    <div id="hidden-content" class="hidden-content">
+        
+        <!-- Placeholder for image - replace 'your-image.jpg' with your actual image path or URL -->
+        <img src="https://cdn.discordapp.com/attachments/1147827121348153404/1462444634469961871/uno.jpg?ex=696e3733&is=696ce5b3&hm=927348c9b73caf7d0f3621ae65a9656bbf4a336774e1be8b2aa621a835d3b70b&"> <!-- Updated picture here -->
+    </div>
+    
+    <a href="index.html" class="back-button">Go Back to Main Page</a>
+</body>
+</html>

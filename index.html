@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Experiences in Our Holiday Break</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffe6e6; /* Light red background */
+            font-family: 'Mountains of Christmas', cursive; /* Christmas vibe font */
+            margin: 0;
+            padding: 40px; /* Increased padding for more space */
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme toggle */
+        }
+        h1 {
+            color: #d32f2f; /* Dark red for title */
+            font-size: 2.5em;
+            margin-bottom: 40px; /* More space */
+            transition: color 0.3s ease;
+        }
+        .toggle-btn {
+            background: linear-gradient(45deg, #ff0000, #00ff00); /* Matching button style */
+            border: 2px solid #ffd700;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            font-family: 'Mountains of Christmas', cursive;
+        }
+        .toggle-btn:hover {
+            background: linear-gradient(45deg, #ff4500, #32cd32);
+            transform: scale(1.05);
+        }
+        .buttons {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 500px; /* Increased width to accommodate more buttons */
+            height: 250px; /* Adjusted height for better spacing */
+        }
+        .heart-row {
+            display: flex;
+            justify-content: center;
+            margin: 5px 0;
+        }
+        button {
+            background: linear-gradient(45deg, #ff0000, #00ff00); /* Red to green gradient for Christmas vibe */
+            border: 2px solid #ffd700; /* Gold border */
+            color: white;
+            padding: 15px 25px; /* Increased padding for bigger buttons */
+            text-align: center;
+            text-decoration: none;
+            font-size: 18px; /* Increased font size for bigger buttons */
+            margin: 2px;
+            cursor: pointer;
+            border-radius: 15px; /* More rounded for festive look */
+            transition: all 0.3s ease;
+            width: 140px; /* Increased width for bigger buttons */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* Shadow for depth */
+            font-family: 'Mountains of Christmas', cursive; /* Christmas font for buttons */
+        }
+        button:hover {
+            background: linear-gradient(45deg, #ff4500, #32cd32); /* Darker red to green on hover */
+            transform: scale(1.05); /* Slight grow effect */
+            box-shadow: 0 6px 12px rgba(0,0,0,0.5); /* Enhanced shadow */
+        }
+        .christmas-tree {
+            position: relative;
+            margin: 20px auto; /* Reduced margin to move tree up a bit */
+            width: 250px; /* Slightly larger */
+            height: 350px;
+        }
+        .tree-layer {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 90px solid green;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .layer1 { top: 0; }
+        .layer2 { top: 90px; }
+        .layer3 { top: 180px; }
+        .trunk {
+            width: 25px;
+            height: 50px;
+            background-color: #8B4513;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .ornament, .extra-star {
+            position: absolute;
+            font-size: 1.5em;
+        }
+        .ornament1 { top: 20px; left: 50px; color: red; }
+        .ornament2 { top: 110px; right: 40px; color: gold; }
+        .ornament3 { top: 200px; left: 60px; color: blue; }
+        .extra-star1 { top: 50px; left: 30px; color: yellow; font-size: 1.2em; }
+        .extra-star2 { top: 140px; right: 20px; color: yellow; font-size: 1.2em; }
+        /* Removed .extra-star3 for bottom star */
+        .star {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5em;
+            color: yellow;
+        }
+        .snowflake {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            font-size: 2em;
+            color: white;
+            animation: fall 5s linear infinite;
+        }
+        .snowflake:nth-child(2) {
+            left: 20%;
+            animation-delay: 1s;
+        }
+        .snowflake:nth-child(3) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+        .snowflake:nth-child(4) {
+            left: 40%;
+            animation-delay: 3s;
+        }
+        .snowflake:nth-child(5) {
+            left: 50%;
+            animation-delay: 4s;
+        }
+        .snowflake:nth-child(6) {
+            left: 60%;
+            animation-delay: 0.5s;
+            font-size: 1.5em;
+        }
+        .snowflake:nth-child(7) {
+            left: 70%;
+            animation-delay: 1.5s;
+            font-size: 2.5em;
+        }
+        .snowflake:nth-child(8) {
+            left: 80%;
+            animation-delay: 2.5s;
+            font-size: 1.8em;
+        }
+        .snowflake:nth-child(9) {
+            left: 90%;
+            animation-delay: 3.5s;
+            font-size: 2.2em;
+        }
+        .snowflake:nth-child(10) {
+            left: 15%;
+            animation-delay: 4.5s;
+            font-size: 1.7em;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        /* Fireworks styles */
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            animation: launch 2s ease-in-out infinite;
+        }
+        .firework:nth-child(2) { animation-delay: 0.5s; background-color: #00ff00; }
+        .firework:nth-child(3) { animation-delay: 1s; background-color: #0000ff; }
+        .firework:nth-child(4) { animation-delay: 1.5s; background-color: #ffff00; }
+        .firework:nth-child(5) { animation-delay: 2s; background-color: #ff00ff; }
+        .firework:nth-child(6) { animation-delay: 2.5s; background-color: #00ffff; }
+        .firework:nth-child(7) { animation-delay: 3s; background-color: #ffa500; }
+        .firework:nth-child(8) { animation-delay: 3.5s; background-color: #800080; }
+        .firework:nth-child(9) { animation-delay: 4s; background-color: #ffc0cb; }
+        .firework:nth-child(10) { animation-delay: 4.5s; background-color: #a52a2a; }
+        @keyframes launch {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            50% { transform: translateY(50vh) scale(1); opacity: 1; }
+            100% { transform: translateY(0) scale(0); opacity: 0; }
+        }
+        /* Dark Theme Styles */
+        .dark-theme {
+            background-color: #ff0000; /* Red background */
+            color: white; /* White text for body */
+        }
+        .dark-theme h1 {
+            color: white;
+        }
+        .dark-theme .ornament, .dark-theme .extra-star, .dark-theme .star {
+            color: white; /* White for tree elements */
+        }
+
+        /* Responsive Design for Mobile and Smaller Devices (iOS and Android) */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px; /* Reduce padding for mobile */
+            }
+            h1 {
+                font-size: 2em; /* Smaller title */
+                margin-bottom: 20px;
+            }
+            .christmas-tree {
+                width: 200px; /* Smaller tree */
+                height: 280px;
+                margin: 10px auto; /* Moved up more */
+            }
+            .tree-layer {
+                border-left-width: 48px;
+                border-right-width: 48px;
+                border-bottom-width: 72px;
+            }
+            .layer2 { top: 72px; }
+            .layer3 { top: 144px; }
+            .star {
+                font-size: 2em;
+            }
+            .ornament, .extra-star {
+                font-size: 1.2em;
+            }
+            .buttons {
+                position: relative; /* Change to relative to avoid overlap */
+                bottom: auto;
+                left: auto;
+                transform: none;
+                width: 100%; /* Full width */
+                height: auto; /* Auto height */
+                margin-top: 20px; /* Space from above */
+                flex-direction: column; /* Stack rows vertically */
+                align-items: center;
+            }
+            .heart-row {
+                flex-direction: row; /* Keep horizontal for heart pattern */
+                justify-content: center;
+                flex-wrap: wrap; /* Allow wrapping if needed */
+                margin: 5px 0;
+            }
+            button {
+                width: auto; /* Auto width for better fit */
+                min-width: 100px; /* Increased min-width for bigger buttons */
+                padding: 12px 18px; /* Increased padding for bigger buttons */
+                font-size: 16px; /* Increased font size for bigger buttons */
+                margin: 2px;
+            }
+            .snowflake {
+                font-size: 1.5em; /* Smaller snowflakes */
+            }
+            .snowflake:nth-child(6) { font-size: 1.2em; }
+            .snowflake:nth-child(7) { font-size: 2em; }
+            .snowflake:nth-child(8) { font-size: 1.4em; }
+            .snowflake:nth-child(9) { font-size: 1.8em; }
+            .snowflake:nth-child(10) { font-size: 1.3em; }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .christmas-tree {
+                width: 150px;
+                height: 210px;
+                margin: 5px auto; /* Moved up even more */
+            }
+            .tree-layer {
+                border-left-width: 36px;
+                border-right-width: 36px;
+                border-bottom-width: 54px;
+            }
+            .layer2 { top: 54px; }
+            .layer3 { top: 108px; }
+            .star {
+                font-size: 1.8em;
+            }
+            .ornament, .extra-star {
+                font-size: 1em;
+            }
+            .heart-row {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin: 5px 0;
+            }
+            button {
+                width: auto;
+                min-width: 90px; /* Increased min-width for bigger buttons */
+                padding: 10px 15px; /* Increased padding for bigger buttons */
+                font-size: 14px; /* Increased font size for bigger buttons */
+            }
+            .snowflake {
+                font-size: 1.2em;
+            }
+            .snowflake:nth-child(6) { font-size: 1em; }
+            .snowflake:nth-child(7) { font-size: 1.6em; }
+            .snowflake:nth-child(8) { font-size: 1.2em; }
+            .snowflake:nth-child(9) { font-size: 1.4em; }
+            .snowflake:nth-child(10) { font-size: 1.1em; }
+        }
+
+        /* Fix for landscape orientation on mobile devices to prevent overlap */
+        @media (orientation: landscape) {
+            .christmas-tree {
+                margin: 5px auto; /* Move tree up more in landscape */
+            }
+            .buttons {
+                position: relative; /* Ensure buttons are relative in landscape to avoid overlapping tree */
+                bottom: auto;
+                left: auto;
+                transform: none;
+                width: 100%;
+                height: auto;
+                margin-top: 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+            .heart-row {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin: 5px 0;
+            }
+            button {
+                width: auto;
+                min-width: 100px; /* Increased min-width for bigger buttons */
+                padding: 12px 18px; /* Increased padding for bigger buttons */
+                font-size: 16px; /* Increased font size for bigger buttons */
+                margin: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Experiences in Our Holiday Break</h1>
+    <!-- Toggle Theme Button -->
+    <button class="toggle-btn" onclick="toggleTheme()">Toggle Theme</button>
+    <!-- Prettier CSS Christmas Tree with added stars -->
+    <div class="christmas-tree">
+        <div class="star">⭐</div>
+        <div class="tree-layer layer1"></div>
+        <div class="tree-layer layer2"></div>
+        <div class="tree-layer layer3"></div>
+        <div class="trunk"></div>
+        <div class="ornament ornament1">🎄</div>
+        <div class="ornament ornament2">🎁</div>
+        <div class="ornament ornament3">🔔</div>
+        <div class="extra-star extra-star1">⭐</div>
+        <div class="extra-star extra-star2">⭐</div>
+        <!-- Removed extra-star3 -->
+    </div>
+    <!-- Animated Snowflakes for Festive Feel (enhanced with more and varied sizes) -->
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <!-- Fireworks in the background -->
+    <div class="fireworks">
+        <div class="firework" style="left: 10%;"></div>
+        <div class="firework" style="left: 20%;"></div>
+        <div class="firework" style="left: 30%;"></div>
+        <div class="firework" style="left: 40%;"></div>
+        <div class="firework" style="left: 50%;"></div>
+        <div class="firework" style="left: 60%;"></div>
+        <div class="firework" style="left: 70%;"></div>
+        <div class="firework" style="left: 80%;"></div>
+        <div class="firework" style="left: 90%;"></div>
+        <div class="firework" style="left: 15%;"></div>
+    </div>
+    <!-- Buttons arranged in a heart shape at the bottom (adjusted for better symmetry and to include Ynnah) -->
+    <div class="buttons">
+        <div class="heart-row">
+            <button onclick="window.location.href='chriszela-page.html'">Chriszela Gail</button>
+        </div>
+        <div class="heart-row">
+            <button onclick="window.location.href='alexander-page.html'">Alexander</button>
+            <button onclick="window.location.href='nash-page.html'">Nash</button>
+        </div>
+        <div class="heart-row">
+            <button onclick="window.location.href='raiza-page.html'">Raiza</button>
+            <button onclick="window.location.href='uno-page.html'">Uno</button>
+            <button onclick="window.location.href='ynnah-page.html'">Ynnah</button>
+        </div>
+        <div class="heart-row">
+            <button onclick="window.location.href='ingalla-page.html'">Ingalla</button>
+            <button onclick="window.location.href='marv-page.html'">Marv</button>
+        </div>
+        <div class="heart-row">
+            <button onclick="window.location.href='ron-page.html'">Ron</button>
+        </div>
+    </div>
+    <script>
+        // Toggle Theme Function
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+        }
+    </script>
+</body>
+</html>

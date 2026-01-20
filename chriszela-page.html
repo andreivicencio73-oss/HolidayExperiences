@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chriszela's Page</title> <!-- Change to the person's name -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> <!-- Replaced with a readable font -->
+    <style>
+        body {
+            background-color: #ffe6e6; /* Light red background to match */
+            font-family: 'Roboto', sans-serif; /* Changed to a readable font */
+            margin: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* To contain floating decorations */
+        }
+        /* Christmas and New Year decorations */
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 20px;
+            animation: fall 10s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { top: -10px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        .christmas-tree {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 50px;
+            color: #228B22;
+        }
+        .firework {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            font-size: 30px;
+            color: #FFD700;
+            animation: burst 2s ease-in-out infinite;
+        }
+        @keyframes burst {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+        h1 {
+            color: #d32f2f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        p {
+            font-size: 1.2em;
+            color: #333;
+        }
+        .hidden-content {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+            font-style: italic;
+        }
+        .hidden-content img {
+            max-width: 50%; /* Reduced size to make it smaller and keep the back button visible */
+            height: auto;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .show-button, .back-button {
+            background: linear-gradient(45deg, #ff0000, #00ff00); /* Matching button style */
+            border: 2px solid #ffd700;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-family: 'Roboto', sans-serif; /* Updated font */
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .show-button:hover, .back-button:hover {
+            background: linear-gradient(45deg, #ff4500, #32cd32);
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        function toggleContent() {
+            var content = document.getElementById('hidden-content');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+            } else {
+                content.style.display = 'none';
+            }
+        }
+        // Function to create random snowflakes
+        function createSnowflakes() {
+            for (let i = 0; i < 20; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                document.body.appendChild(snowflake);
+            }
+        }
+        window.onload = createSnowflakes;
+    </script>
+</head>
+<body>
+    
+    <h1>Chriszela's Holiday Experiences</h1> <!-- Change to the person's name -->
+    
+    <p>During the Christmas and New Year holiday, our home is filled with happiness, love, and togetherness. We spend time decorating our house, preparing delicious food, and sharing stories and laughter with our family. Christmas reminds us to be thankful and to give love to others, while the New Year gives us hope for a fresh start and new dreams. These holidays make our bond stronger and fill our hearts with joy and gratitude.</p>
+    
+    <button class="show-button" onclick="toggleContent()">Show Picture</button> <!-- Updated button text -->
+    
+    <div id="hidden-content" class="hidden-content">
+        
+        <!-- Placeholder for image - replace 'your-image.jpg' with your actual image path or URL -->
+        <img src="https://scontent.fmnl33-1.fna.fbcdn.net/v/t1.15752-9/611715638_1563383814977126_6979438890575893626_n.jpg?stp=dst-jpg_s640x640_tt6&_nc_cat=100&ccb=1-7&_nc_sid=0024fc&_nc_ohc=O_GzSofBwUoQ7kNvwF3nd7q&_nc_oc=Adljyh8-fE5uwDzLGVFy1gh13G9j11ukCpg4Vvb_NwBvjP9Td1tsHIEqwYkbURZ9-m8&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fmnl33-1.fna&oh=03_Q7cD4QE8cZ9q_Nuk6t0BgK6DwI8gNAUwt6MXX30okrhZs5dRKw&oe=698EB66E" alt="Holiday Picture"> <!-- Add your picture here -->
+    </div>
+    
+    <a href="index.html" class="back-button">Go Back to Main Page</a>
+</body>
+</html>
